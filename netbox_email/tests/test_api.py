@@ -85,7 +85,7 @@ class MailAliasAPITest(_CRUD):
         cls.create_data = [
             {"source_local_part": "k1", "domain": d.pk, "destinations": ["one@alias.example"]},
             {"source_local_part": "k2", "domain": d.pk, "destinations": ["a@r.example", "b@r.example"]},
-            {"source_local_part": "k3", "domain": d.pk, "destinations": []},
+            {"source_local_part": "k3", "domain": d.pk, "destinations": ["c@alias.example"]},
         ]
 
 
@@ -99,7 +99,7 @@ class MailRelayAPITest(_CRUD):
         MailRelay.objects.bulk_create([
             MailRelay(name="rel-a", upstream_host="a.example"),
             MailRelay(name="rel-b", upstream_host="b.example", auth_type="login"),
-            MailRelay(name="rel-c", upstream_host="c.example", use_tls=False),
+            MailRelay(name="rel-c", upstream_host="c.example", auth_type="login"),
         ])
         cls.create_data = [
             {"name": "k1", "upstream_host": "smtp1.example", "upstream_port": 587, "auth_type": "plain"},
