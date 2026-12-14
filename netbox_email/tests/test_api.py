@@ -5,6 +5,8 @@ Composes the explicit CRUD mixins (no GraphQL type shipped yet). Mailbox / MailA
 shared domain; unique constraints ((local_part, domain) / (source_local_part, domain)) keep the
 create rows distinct.
 """
+import unittest
+
 from utilities.testing import APIViewTestCases
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
 
@@ -16,7 +18,16 @@ class _CRUD(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
-    pass
+    # Plugin API views register under the `plugins-api:<app_label>-api` namespace; without this
+    # override the test base reverses `<app_label>-api:…` (no `plugins-api` prefix) and every test
+    # fails with NoReverseMatch. See utilities/testing/api.py.
+    view_namespace = "plugins-api:netbox_email"
+
+    @classmethod
+    def setUpClass(cls):
+        if cls is _CRUD:
+            raise unittest.SkipTest("abstract API test base")
+        super().setUpClass()
 
 
 class MailDomainAPITest(_CRUD):
