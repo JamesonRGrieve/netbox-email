@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from netbox.views import generic
 from . import filtersets, forms, models, tables
+from .detail import GenericDetailView
 
 
-class MailDomainView(generic.ObjectView):
+class MailDomainView(GenericDetailView):
     queryset = models.MailDomain.objects.all()
 
 
@@ -28,7 +29,7 @@ class MailDomainBulkDeleteView(generic.BulkDeleteView):
     table = tables.MailDomainTable
 
 
-class MailboxView(generic.ObjectView):
+class MailboxView(GenericDetailView):
     queryset = models.Mailbox.objects.all()
 
 
@@ -53,7 +54,7 @@ class MailboxBulkDeleteView(generic.BulkDeleteView):
     table = tables.MailboxTable
 
 
-class MailAliasView(generic.ObjectView):
+class MailAliasView(GenericDetailView):
     queryset = models.MailAlias.objects.all()
 
 
@@ -78,7 +79,7 @@ class MailAliasBulkDeleteView(generic.BulkDeleteView):
     table = tables.MailAliasTable
 
 
-class MailRelayView(generic.ObjectView):
+class MailRelayView(GenericDetailView):
     queryset = models.MailRelay.objects.all()
 
 
