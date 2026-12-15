@@ -16,18 +16,28 @@ class MailDomainForm(NetBoxModelForm):
 
     class Meta:
         model = MailDomain
-        fields = ["name", "domain_type", "service_instance", "is_catchall", "catchall_address", "dkim_selector",
-                  "dkim_key_ref", "tags"]
+        fields = [
+            "name",
+            "domain_type",
+            "service_instance",
+            "is_catchall",
+            "catchall_address",
+            "dkim_selector",
+            "dkim_key_ref",
+            "tags",
+        ]
 
 
 class MailboxForm(NetBoxModelForm):
     domain = DynamicModelChoiceField(queryset=MailDomain.objects.all())
     send_as_addresses = SimpleArrayField(
-        forms.CharField(max_length=320), required=False,
+        forms.CharField(max_length=320),
+        required=False,
         help_text="Comma-separated addresses this account owns as send-as identities.",
     )
     shared_with = SimpleArrayField(
-        forms.CharField(max_length=320), required=False,
+        forms.CharField(max_length=320),
+        required=False,
         help_text="Comma-separated addresses of the mailboxes whose owners also open this mailbox.",
     )
 
@@ -40,14 +50,25 @@ class MailboxForm(NetBoxModelForm):
 
     class Meta:
         model = Mailbox
-        fields = ["local_part", "domain", "mailbox_type", "display_name", "quota_mb",
-                  "credential_ref", "send_as_addresses", "shared_with", "is_active", "tags"]
+        fields = [
+            "local_part",
+            "domain",
+            "mailbox_type",
+            "display_name",
+            "quota_mb",
+            "credential_ref",
+            "send_as_addresses",
+            "shared_with",
+            "is_active",
+            "tags",
+        ]
 
 
 class MailAliasForm(NetBoxModelForm):
     domain = DynamicModelChoiceField(queryset=MailDomain.objects.all())
     destinations = SimpleArrayField(
-        forms.CharField(max_length=320), required=False,
+        forms.CharField(max_length=320),
+        required=False,
         help_text="Comma-separated destination addresses.",
     )
 
@@ -60,7 +81,8 @@ class MailAliasForm(NetBoxModelForm):
 
 class MailRelayForm(NetBoxModelForm):
     sender_domains = SimpleArrayField(
-        forms.CharField(max_length=253), required=False,
+        forms.CharField(max_length=253),
+        required=False,
         help_text="Comma-separated sender domains whose outbound mail leaves through this relay.",
     )
 
@@ -72,8 +94,17 @@ class MailRelayForm(NetBoxModelForm):
 
     class Meta:
         model = MailRelay
-        fields = ["name", "upstream_host", "upstream_port", "auth_type", "credential_ref",
-                  "use_tls", "service_instance", "sender_domains", "tags"]
+        fields = [
+            "name",
+            "upstream_host",
+            "upstream_port",
+            "auth_type",
+            "credential_ref",
+            "use_tls",
+            "service_instance",
+            "sender_domains",
+            "tags",
+        ]
 
 
 class MailDomainFilterForm(NetBoxModelFilterSetForm):

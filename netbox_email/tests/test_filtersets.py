@@ -1,9 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """FilterSet tests against a real DB (no mocks): FK-id scoping, choice filters, and search()."""
+
 from django.test import TestCase
 from netbox_email.choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 from netbox_email.filtersets import (
-    MailAliasFilterSet, MailboxFilterSet, MailDomainFilterSet, MailRelayFilterSet,
+    MailAliasFilterSet,
+    MailboxFilterSet,
+    MailDomainFilterSet,
+    MailRelayFilterSet,
 )
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
 
@@ -28,11 +32,13 @@ class MailboxFilterSetTest(TestCase):
     def setUpTestData(cls):
         cls.d1 = MailDomain.objects.create(name="d1.example")
         cls.d2 = MailDomain.objects.create(name="d2.example")
-        Mailbox.objects.bulk_create([
-            Mailbox(local_part="ada", domain=cls.d1, mailbox_type=MailboxTypeChoices.INDIVIDUAL),
-            Mailbox(local_part="bob", domain=cls.d1, mailbox_type=MailboxTypeChoices.SHARED),
-            Mailbox(local_part="cy", domain=cls.d2, mailbox_type=MailboxTypeChoices.GROUP),
-        ])
+        Mailbox.objects.bulk_create(
+            [
+                Mailbox(local_part="ada", domain=cls.d1, mailbox_type=MailboxTypeChoices.INDIVIDUAL),
+                Mailbox(local_part="bob", domain=cls.d1, mailbox_type=MailboxTypeChoices.SHARED),
+                Mailbox(local_part="cy", domain=cls.d2, mailbox_type=MailboxTypeChoices.GROUP),
+            ]
+        )
 
     def test_domain_scope(self):
         self.assertEqual(MailboxFilterSet({"domain_id": [self.d1.pk]}, Mailbox.objects.all()).qs.count(), 2)
@@ -49,11 +55,13 @@ class MailAliasFilterSetTest(TestCase):
     def setUpTestData(cls):
         cls.d1 = MailDomain.objects.create(name="a1.example")
         cls.d2 = MailDomain.objects.create(name="a2.example")
-        MailAlias.objects.bulk_create([
-            MailAlias(source_local_part="team", domain=cls.d1, destinations=["ada@a1.example"]),
-            MailAlias(source_local_part="sales", domain=cls.d1, destinations=["bob@a1.example"]),
-            MailAlias(source_local_part="ops", domain=cls.d2, destinations=["cy@a2.example"]),
-        ])
+        MailAlias.objects.bulk_create(
+            [
+                MailAlias(source_local_part="team", domain=cls.d1, destinations=["ada@a1.example"]),
+                MailAlias(source_local_part="sales", domain=cls.d1, destinations=["bob@a1.example"]),
+                MailAlias(source_local_part="ops", domain=cls.d2, destinations=["cy@a2.example"]),
+            ]
+        )
 
     def test_domain_scope(self):
         self.assertEqual(MailAliasFilterSet({"domain_id": [self.d1.pk]}, MailAlias.objects.all()).qs.count(), 2)

@@ -11,6 +11,7 @@ SECRET POLICY: a mailbox password, a relay auth secret, and a DKIM private key a
 values here. ``Mailbox.credential_ref`` / ``MailRelay.credential_ref`` / ``MailDomain.dkim_key_ref``
 are OpenBao PATH references (the netbox-services convention); the secret value stays in OpenBao.
 """
+
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -28,24 +29,22 @@ class MailDomain(NetBoxModel):
     key — never the key material."""
 
     name = models.CharField(max_length=255, unique=True, help_text="The mail domain (e.g. example.com).")
-    domain_type = models.CharField(
-        max_length=16, choices=MailDomainTypeChoices, default=MailDomainTypeChoices.LOCAL
-    )
+    domain_type = models.CharField(max_length=16, choices=MailDomainTypeChoices, default=MailDomainTypeChoices.LOCAL)
     service_instance = models.ForeignKey(
-        "netbox_services.ServiceInstance", on_delete=models.SET_NULL, null=True, blank=True,
+        "netbox_services.ServiceInstance",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="mail_domains",
         help_text="The netbox-services mail server (Stalwart, etc.) serving this domain.",
     )
-    is_catchall = models.BooleanField(
-        default=False, help_text="Route unmatched local parts to a catch-all mailbox."
-    )
+    is_catchall = models.BooleanField(default=False, help_text="Route unmatched local parts to a catch-all mailbox.")
     catchall_address = models.CharField(
-        max_length=254, blank=True,
+        max_length=254,
+        blank=True,
         help_text="The address that receives mail for unmatched local parts (required when is_catchall).",
     )
-    dkim_selector = models.CharField(
-        max_length=63, blank=True, help_text="DKIM selector (the s= tag, e.g. 'default')."
-    )
+    dkim_selector = models.CharField(max_length=63, blank=True, help_text="DKIM selector (the s= tag, e.g. 'default').")
     dkim_key_ref = models.CharField(
         max_length=255, blank=True, help_text="OpenBao path for the DKIM private key — NEVER the key."
     )
@@ -60,7 +59,9 @@ class MailDomain(NetBoxModel):
     def clean(self):
         super().clean()
         if self.is_catchall and not self.catchall_address:
-            raise ValidationError({"catchall_address": "A catch-all domain needs the address its unmatched mail goes to."})
+            raise ValidationError(
+                {"catchall_address": "A catch-all domain needs the address its unmatched mail goes to."}
+            )
         if self.catchall_address and "@" not in self.catchall_address:
             raise ValidationError({"catchall_address": "Must be a full address (local@domain)."})
 
@@ -78,22 +79,24 @@ class Mailbox(NetBoxModel):
 
     local_part = models.CharField(max_length=255, help_text="The part before the '@'.")
     domain = models.ForeignKey(MailDomain, on_delete=models.CASCADE, related_name="mailboxes")
-    mailbox_type = models.CharField(
-        max_length=16, choices=MailboxTypeChoices, default=MailboxTypeChoices.INDIVIDUAL
-    )
+    mailbox_type = models.CharField(max_length=16, choices=MailboxTypeChoices, default=MailboxTypeChoices.INDIVIDUAL)
     display_name = models.CharField(max_length=255, blank=True)
     quota_mb = models.PositiveIntegerField(null=True, blank=True, help_text="Quota in MiB (NULL = server default).")
     credential_ref = models.CharField(
         max_length=255, blank=True, help_text="OpenBao path for the password — NEVER the secret."
     )
     send_as_addresses = ArrayField(
-        models.CharField(max_length=320), default=list, blank=True,
+        models.CharField(max_length=320),
+        default=list,
+        blank=True,
         help_text="Additional addresses this account OWNS as send-as identities — it may both receive at "
         "and send from each with the domain's DKIM authority (the mail server's account-alias set, e.g. "
         "Stalwart x:Account aliases). Full addresses, distinct from a forwarding MailAlias.",
     )
     shared_with = ArrayField(
-        models.CharField(max_length=320), default=list, blank=True,
+        models.CharField(max_length=320),
+        default=list,
+        blank=True,
         help_text="Addresses of the mailboxes whose owners also open THIS mailbox in their mail client, "
         "authenticating with this mailbox's own credential — so each receives at and sends as this address "
         "(e.g. a second personal mailbox, or a shared mailbox for several people). Each entry must be another "
@@ -143,7 +146,8 @@ class MailAlias(NetBoxModel):
     source_local_part = models.CharField(max_length=255, help_text="The alias local part (before the '@').")
     domain = models.ForeignKey(MailDomain, on_delete=models.CASCADE, related_name="aliases")
     destinations = ArrayField(
-        models.CharField(max_length=320), default=list,
+        models.CharField(max_length=320),
+        default=list,
         help_text="Destination addresses mail is forwarded to.",
     )
     is_active = models.BooleanField(default=True)
@@ -174,20 +178,23 @@ class MailRelay(NetBoxModel):
     name = models.CharField(max_length=100, unique=True)
     upstream_host = models.CharField(max_length=255, help_text="Upstream smarthost hostname/IP.")
     upstream_port = models.PositiveIntegerField(default=DEFAULT_SUBMISSION_PORT)
-    auth_type = models.CharField(
-        max_length=16, choices=RelayAuthChoices, default=RelayAuthChoices.PLAIN
-    )
+    auth_type = models.CharField(max_length=16, choices=RelayAuthChoices, default=RelayAuthChoices.PLAIN)
     credential_ref = models.CharField(
         max_length=255, blank=True, help_text="OpenBao path for the relay credential — NEVER the secret."
     )
     use_tls = models.BooleanField(default=True)
     service_instance = models.ForeignKey(
-        "netbox_services.ServiceInstance", on_delete=models.SET_NULL, null=True, blank=True,
+        "netbox_services.ServiceInstance",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="mail_relays",
         help_text="The netbox-services instance running this relay (composition link).",
     )
     sender_domains = ArrayField(
-        models.CharField(max_length=253), default=list, blank=True,
+        models.CharField(max_length=253),
+        default=list,
+        blank=True,
         help_text="Sender domains whose outbound mail to non-local recipients leaves through this relay (e.g. a "
         "smarthost account the domain is verified on). A domain may be claimed by at most one relay.",
     )
@@ -202,11 +209,7 @@ class MailRelay(NetBoxModel):
     def clean(self):
         super().clean()
         wanted = {d.strip().lower() for d in self.sender_domains}
-        claimed = {
-            d.lower(): r.name
-            for r in MailRelay.objects.exclude(pk=self.pk)
-            for d in r.sender_domains
-        }
+        claimed = {d.lower(): r.name for r in MailRelay.objects.exclude(pk=self.pk) for d in r.sender_domains}
         taken = sorted(f"{d} ({claimed[d]})" for d in wanted if d in claimed)
         if taken:
             raise ValidationError({"sender_domains": f"Already routed through another relay: {', '.join(taken)}"})

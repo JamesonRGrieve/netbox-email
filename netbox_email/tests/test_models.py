@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Model tests against a real DB (no mocks): creation, str, choice-color, constraints, cascades."""
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
@@ -40,7 +41,9 @@ class MailDomainModelTest(TestCase):
             MailDomain.objects.create(name="dup.example")
 
     def test_dkim_ref_is_a_path_not_a_key(self):
-        d = MailDomain.objects.create(name="dkim.example", dkim_selector="default", dkim_key_ref="mail/dkim/dkim.example")
+        d = MailDomain.objects.create(
+            name="dkim.example", dkim_selector="default", dkim_key_ref="mail/dkim/dkim.example"
+        )
         self.assertEqual(d.dkim_key_ref, "mail/dkim/dkim.example")
         self.assertEqual(d.dkim_selector, "default")
 
@@ -123,7 +126,8 @@ class MailAliasModelTest(TestCase):
 
     def test_str_url_and_destinations_array(self):
         a = MailAlias.objects.create(
-            source_local_part="team", domain=self.domain,
+            source_local_part="team",
+            domain=self.domain,
             destinations=["alice@alias.example", "bob@remote.example"],
         )
         self.assertEqual(str(a), "team@alias.example")
@@ -173,13 +177,17 @@ class MailRelayModelTest(TestCase):
         self.assertIn("smarthost-b", str(ctx.exception))
 
     def test_relay_may_keep_its_own_domains_on_edit(self):
-        r = MailRelay.objects.create(name="smarthost-d", upstream_host="mail.smtp.example", sender_domains=["own.example"])
+        r = MailRelay.objects.create(
+            name="smarthost-d", upstream_host="mail.smtp.example", sender_domains=["own.example"]
+        )
         r.upstream_port = 2525
         r.full_clean()
 
     def test_credential_ref_is_a_path(self):
         r = MailRelay.objects.create(
-            name="auth-relay", upstream_host="smtp.example", auth_type=RelayAuthChoices.CRAM_MD5,
+            name="auth-relay",
+            upstream_host="smtp.example",
+            auth_type=RelayAuthChoices.CRAM_MD5,
             credential_ref="mail/relay/auth-relay",
         )
         self.assertEqual(r.credential_ref, "mail/relay/auth-relay")  # a path, not the secret

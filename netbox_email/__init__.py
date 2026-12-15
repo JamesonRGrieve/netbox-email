@@ -17,6 +17,7 @@ convention) — the secret value stays in OpenBao.
 
 This is what the ``tofu-stalwart`` provider reads as the mail-infrastructure SoT.
 """
+
 from netbox.plugins import PluginConfig
 
 __version__ = "0.2.0"

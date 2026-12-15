@@ -12,8 +12,20 @@ class MailDomainSerializer(NetBoxModelSerializer):
     class Meta:
         model = MailDomain
         fields = [
-            "id", "url", "display", "name", "domain_type", "service_instance", "is_catchall", "catchall_address",
-            "dkim_selector", "dkim_key_ref", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "name",
+            "domain_type",
+            "service_instance",
+            "is_catchall",
+            "catchall_address",
+            "dkim_selector",
+            "dkim_key_ref",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "name", "domain_type"]
 
@@ -25,9 +37,22 @@ class MailboxSerializer(NetBoxModelSerializer):
     class Meta:
         model = Mailbox
         fields = [
-            "id", "url", "display", "local_part", "domain", "mailbox_type", "display_name",
-            "quota_mb", "credential_ref", "send_as_addresses", "shared_with", "is_active", "tags", "custom_fields",
-            "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "local_part",
+            "domain",
+            "mailbox_type",
+            "display_name",
+            "quota_mb",
+            "credential_ref",
+            "send_as_addresses",
+            "shared_with",
+            "is_active",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "local_part", "domain"]
 
@@ -39,8 +64,17 @@ class MailAliasSerializer(NetBoxModelSerializer):
     class Meta:
         model = MailAlias
         fields = [
-            "id", "url", "display", "source_local_part", "domain", "destinations", "is_active",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "source_local_part",
+            "domain",
+            "destinations",
+            "is_active",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "source_local_part", "domain"]
 
@@ -52,8 +86,20 @@ class MailRelaySerializer(NetBoxModelSerializer):
     class Meta:
         model = MailRelay
         fields = [
-            "id", "url", "display", "name", "upstream_host", "upstream_port", "auth_type",
-            "credential_ref", "use_tls", "service_instance", "sender_domains", "tags", "custom_fields", "created",
+            "id",
+            "url",
+            "display",
+            "name",
+            "upstream_host",
+            "upstream_port",
+            "auth_type",
+            "credential_ref",
+            "use_tls",
+            "service_instance",
+            "sender_domains",
+            "tags",
+            "custom_fields",
+            "created",
             "last_updated",
         ]
         brief_fields = ["id", "url", "display", "name", "upstream_host"]

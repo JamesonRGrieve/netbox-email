@@ -14,7 +14,9 @@ class _DomainFilterMixin(NetBoxModelFilterSet):
         field_name="domain", queryset=MailDomain.objects.all(), label="Domain (ID)"
     )
     domain = django_filters.ModelMultipleChoiceFilter(
-        field_name="domain__name", to_field_name="name", queryset=MailDomain.objects.all(),
+        field_name="domain__name",
+        to_field_name="name",
+        queryset=MailDomain.objects.all(),
         label="Domain (name)",
     )
 
@@ -42,8 +44,7 @@ class MailboxFilterSet(_DomainFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(local_part__icontains=value) | Q(display_name__icontains=value)
-            | Q(domain__name__icontains=value)
+            Q(local_part__icontains=value) | Q(display_name__icontains=value) | Q(domain__name__icontains=value)
         )
 
 
@@ -54,8 +55,7 @@ class MailAliasFilterSet(_DomainFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(source_local_part__icontains=value) | Q(destinations__icontains=value)
-            | Q(domain__name__icontains=value)
+            Q(source_local_part__icontains=value) | Q(destinations__icontains=value) | Q(domain__name__icontains=value)
         )
 
 

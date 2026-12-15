@@ -3,7 +3,10 @@ from netbox.api.viewsets import NetBoxModelViewSet
 from .. import filtersets
 from ..models import MailAlias, Mailbox, MailDomain, MailRelay
 from .serializers import (
-    MailAliasSerializer, MailboxSerializer, MailDomainSerializer, MailRelaySerializer,
+    MailAliasSerializer,
+    MailboxSerializer,
+    MailDomainSerializer,
+    MailRelaySerializer,
 )
 
 

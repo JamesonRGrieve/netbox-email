@@ -13,8 +13,19 @@ class MailDomainTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MailDomain
-        fields = ("pk", "id", "name", "domain_type", "service_instance", "is_catchall", "catchall_address",
-                  "dkim_selector", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "name",
+            "domain_type",
+            "service_instance",
+            "is_catchall",
+            "catchall_address",
+            "dkim_selector",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("name", "domain_type", "service_instance", "is_catchall")
 
 
@@ -27,8 +38,20 @@ class MailboxTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = Mailbox
-        fields = ("pk", "id", "local_part", "domain", "mailbox_type", "display_name", "quota_mb",
-                  "credential_ref", "is_active", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "local_part",
+            "domain",
+            "mailbox_type",
+            "display_name",
+            "quota_mb",
+            "credential_ref",
+            "is_active",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("local_part", "domain", "mailbox_type", "display_name", "is_active")
 
 
@@ -40,8 +63,17 @@ class MailAliasTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MailAlias
-        fields = ("pk", "id", "source_local_part", "domain", "destinations", "is_active",
-                  "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "source_local_part",
+            "domain",
+            "destinations",
+            "is_active",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("source_local_part", "domain", "destinations", "is_active")
 
 
@@ -54,6 +86,17 @@ class MailRelayTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MailRelay
-        fields = ("pk", "id", "name", "upstream_host", "upstream_port", "auth_type", "use_tls",
-                  "service_instance", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "name",
+            "upstream_host",
+            "upstream_port",
+            "auth_type",
+            "use_tls",
+            "service_instance",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("name", "upstream_host", "upstream_port", "auth_type", "use_tls")
