@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""UI view tests (list, add, detail, edit, delete) against real DB rows (no mocks)."""
+
+from __future__ import annotations
+
+from importlib import import_module
+from typing import Any
+
+from django.test import TestCase
+from django.urls import reverse
+from netbox_services.orm import manager
+
+from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
+
+
+class EmailViewsTest(TestCase):
+    user: Any
+    objects: dict[str, Any]
+
+    @classmethod
+    def setUpTestData(cls) -> None:
+        users_mod: Any = import_module("users.models")
+        cls.user = users_mod.User.objects.create_superuser("mail-viewer", "mail@example.com", "pass")
+        domain = manager(MailDomain).create(name="mail-view.example.com")
+        box = manager(Mailbox).create(local_part="alice", domain=domain)
+        alias = manager(MailAlias).create(source_local_part="postmaster", domain=domain)
+        relay = manager(MailRelay).create(name="relay-view", upstream_host="smtp.example.com")
+        cls.objects = {"maildomain": domain, "mailbox": box, "mailalias": alias, "mailrelay": relay}
+
+    def setUp(self) -> None:
+        self.client.force_login(self.user)
+
+    def test_all_crud_views_render(self) -> None:
+        for name, obj in self.objects.items():
+            for route, kwargs in (
+                (f"plugins:netbox_email:{name}_list", {}),
+                (f"plugins:netbox_email:{name}_add", {}),
+                (f"plugins:netbox_email:{name}", {"pk": obj.pk}),
+                (f"plugins:netbox_email:{name}_edit", {"pk": obj.pk}),
+                (f"plugins:netbox_email:{name}_delete", {"pk": obj.pk}),
+            ):
+                with self.subTest(route=route):
+                    resp = self.client.get(reverse(route, kwargs=kwargs))
+                    self.assertEqual(resp.status_code, 200)
