@@ -2,6 +2,7 @@
 import django_filters
 from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
+
 from .choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 from .models import MailAlias, Mailbox, MailDomain, MailRelay
 
@@ -29,7 +30,7 @@ class MailDomainFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = MailDomain
-        fields = ["id", "name", "is_catchall", "catchall_address", "dkim_selector", "service_instance_id"]
+        fields = ("id", "name", "is_catchall", "catchall_address", "dkim_selector", "service_instance_id")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(dkim_selector__icontains=value))
@@ -40,7 +41,7 @@ class MailboxFilterSet(_DomainFilterMixin):
 
     class Meta:
         model = Mailbox
-        fields = ["id", "local_part", "display_name", "quota_mb", "credential_ref", "is_active"]
+        fields = ("id", "local_part", "display_name", "quota_mb", "credential_ref", "is_active")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -51,7 +52,7 @@ class MailboxFilterSet(_DomainFilterMixin):
 class MailAliasFilterSet(_DomainFilterMixin):
     class Meta:
         model = MailAlias
-        fields = ["id", "source_local_part", "is_active"]
+        fields = ("id", "source_local_part", "is_active")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -64,7 +65,7 @@ class MailRelayFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = MailRelay
-        fields = ["id", "name", "upstream_host", "upstream_port", "use_tls", "service_instance_id"]
+        fields = ("id", "name", "upstream_host", "upstream_port", "use_tls", "service_instance_id")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(upstream_host__icontains=value))

@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
 from django.test import TestCase
+
 from netbox_email.choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
 

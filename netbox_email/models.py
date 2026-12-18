@@ -17,6 +17,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from netbox.models import NetBoxModel
+
 from .choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 
 DEFAULT_SUBMISSION_PORT = 587
@@ -50,7 +51,7 @@ class MailDomain(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "Mail Domain"
 
     def __str__(self):
@@ -105,14 +106,14 @@ class Mailbox(NetBoxModel):
     is_active = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ["domain", "local_part"]
+        ordering = ("domain", "local_part")
         verbose_name = "Mailbox"
         verbose_name_plural = "Mailboxes"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["local_part", "domain"], name="netbox_email_mailbox_unique_local_part_domain"
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.local_part}@{self.domain}"
@@ -153,15 +154,15 @@ class MailAlias(NetBoxModel):
     is_active = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ["domain", "source_local_part"]
+        ordering = ("domain", "source_local_part")
         verbose_name = "Mail Alias"
         verbose_name_plural = "Mail Aliases"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["source_local_part", "domain"],
                 name="netbox_email_mailalias_unique_source_domain",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.source_local_part}@{self.domain}"
@@ -200,7 +201,7 @@ class MailRelay(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "Mail Relay"
 
     def __str__(self):

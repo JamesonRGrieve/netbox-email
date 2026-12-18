@@ -10,7 +10,6 @@ from netbox_services.orm import manager
 
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
 
-
 _django_test: Any = import_module("django.test")
 _django_urls: Any = import_module("django.urls")
 _TestCase: Any = _django_test.TestCase

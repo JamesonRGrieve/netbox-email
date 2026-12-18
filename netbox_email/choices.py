@@ -13,11 +13,11 @@ class MailDomainTypeChoices(ChoiceSet):
     LOCAL = "local"
     RELAY = "relay"
     ALIAS = "alias"
-    CHOICES = [
+    CHOICES = (
         (LOCAL, "Local", "green"),
         (RELAY, "Relay", "blue"),
         (ALIAS, "Alias", "orange"),
-    ]
+    )
 
 
 class MailboxTypeChoices(ChoiceSet):
@@ -27,11 +27,11 @@ class MailboxTypeChoices(ChoiceSet):
     INDIVIDUAL = "individual"
     GROUP = "group"
     SHARED = "shared"
-    CHOICES = [
+    CHOICES = (
         (INDIVIDUAL, "Individual", "green"),
         (GROUP, "Group", "purple"),
         (SHARED, "Shared", "blue"),
-    ]
+    )
 
 
 class RelayAuthChoices(ChoiceSet):
@@ -41,9 +41,9 @@ class RelayAuthChoices(ChoiceSet):
     PLAIN = "plain"
     LOGIN = "login"
     CRAM_MD5 = "cram_md5"
-    CHOICES = [
+    CHOICES = (
         (NONE, "None", "gray"),
         (PLAIN, "PLAIN", "blue"),
         (LOGIN, "LOGIN", "cyan"),
         (CRAM_MD5, "CRAM-MD5", "green"),
-    ]
+    )

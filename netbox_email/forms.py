@@ -4,6 +4,7 @@ from django.contrib.postgres.forms import SimpleArrayField
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
 from utilities.forms.fields import DynamicModelChoiceField, DynamicModelMultipleChoiceField, TagFilterField
 from utilities.forms.rendering import FieldSet
+
 from .choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 from .models import MailAlias, Mailbox, MailDomain, MailRelay
 
@@ -16,7 +17,7 @@ class MailDomainForm(NetBoxModelForm):
 
     class Meta:
         model = MailDomain
-        fields = [
+        fields = (
             "name",
             "domain_type",
             "service_instance",
@@ -25,7 +26,7 @@ class MailDomainForm(NetBoxModelForm):
             "dkim_selector",
             "dkim_key_ref",
             "tags",
-        ]
+        )
 
 
 class MailboxForm(NetBoxModelForm):
@@ -50,7 +51,7 @@ class MailboxForm(NetBoxModelForm):
 
     class Meta:
         model = Mailbox
-        fields = [
+        fields = (
             "local_part",
             "domain",
             "mailbox_type",
@@ -61,7 +62,7 @@ class MailboxForm(NetBoxModelForm):
             "shared_with",
             "is_active",
             "tags",
-        ]
+        )
 
 
 class MailAliasForm(NetBoxModelForm):
@@ -76,7 +77,7 @@ class MailAliasForm(NetBoxModelForm):
 
     class Meta:
         model = MailAlias
-        fields = ["source_local_part", "domain", "destinations", "is_active", "tags"]
+        fields = ("source_local_part", "domain", "destinations", "is_active", "tags")
 
 
 class MailRelayForm(NetBoxModelForm):
@@ -94,7 +95,7 @@ class MailRelayForm(NetBoxModelForm):
 
     class Meta:
         model = MailRelay
-        fields = [
+        fields = (
             "name",
             "upstream_host",
             "upstream_port",
@@ -104,7 +105,7 @@ class MailRelayForm(NetBoxModelForm):
             "service_instance",
             "sender_domains",
             "tags",
-        ]
+        )
 
 
 class MailDomainFilterForm(NetBoxModelFilterSetForm):

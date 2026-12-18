@@ -2,6 +2,7 @@
 from netbox.api.serializers import NetBoxModelSerializer
 from netbox_services.api.serializers import ServiceInstanceSerializer
 from rest_framework import serializers
+
 from ..models import MailAlias, Mailbox, MailDomain, MailRelay
 
 
@@ -11,7 +12,7 @@ class MailDomainSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = MailDomain
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -26,8 +27,8 @@ class MailDomainSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "domain_type"]
+        )
+        brief_fields = ("id", "url", "display", "name", "domain_type")
 
 
 class MailboxSerializer(NetBoxModelSerializer):
@@ -36,7 +37,7 @@ class MailboxSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = Mailbox
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -53,8 +54,8 @@ class MailboxSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "local_part", "domain"]
+        )
+        brief_fields = ("id", "url", "display", "local_part", "domain")
 
 
 class MailAliasSerializer(NetBoxModelSerializer):
@@ -63,7 +64,7 @@ class MailAliasSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = MailAlias
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -75,8 +76,8 @@ class MailAliasSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "source_local_part", "domain"]
+        )
+        brief_fields = ("id", "url", "display", "source_local_part", "domain")
 
 
 class MailRelaySerializer(NetBoxModelSerializer):
@@ -85,7 +86,7 @@ class MailRelaySerializer(NetBoxModelSerializer):
 
     class Meta:
         model = MailRelay
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -101,5 +102,5 @@ class MailRelaySerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "upstream_host"]
+        )
+        brief_fields = ("id", "url", "display", "name", "upstream_host")

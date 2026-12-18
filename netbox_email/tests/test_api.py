@@ -7,8 +7,10 @@ create rows distinct.
 """
 
 import unittest
+from typing import Any, ClassVar
 
 from utilities.testing import APIViewTestCases
+
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
 
 
@@ -33,8 +35,8 @@ class _CRUD(
 
 class MailDomainAPITest(_CRUD):
     model = MailDomain
-    brief_fields = ["display", "domain_type", "id", "name", "url"]
-    bulk_update_data = {"is_catchall": True, "catchall_address": "postmaster@example.net"}
+    brief_fields: ClassVar[Any] = ["display", "domain_type", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"is_catchall": True, "catchall_address": "postmaster@example.net"}
 
     @classmethod
     def setUpTestData(cls):
@@ -59,8 +61,8 @@ class MailDomainAPITest(_CRUD):
 
 class MailboxAPITest(_CRUD):
     model = Mailbox
-    brief_fields = ["display", "domain", "id", "local_part", "url"]
-    bulk_update_data = {"is_active": False}
+    brief_fields: ClassVar[Any] = ["display", "domain", "id", "local_part", "url"]
+    bulk_update_data: ClassVar[Any] = {"is_active": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -87,8 +89,8 @@ class MailboxAPITest(_CRUD):
 
 class MailAliasAPITest(_CRUD):
     model = MailAlias
-    brief_fields = ["display", "domain", "id", "source_local_part", "url"]
-    bulk_update_data = {"is_active": False}
+    brief_fields: ClassVar[Any] = ["display", "domain", "id", "source_local_part", "url"]
+    bulk_update_data: ClassVar[Any] = {"is_active": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -109,8 +111,8 @@ class MailAliasAPITest(_CRUD):
 
 class MailRelayAPITest(_CRUD):
     model = MailRelay
-    brief_fields = ["display", "id", "name", "upstream_host", "url"]
-    bulk_update_data = {"use_tls": False}
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "upstream_host", "url"]
+    bulk_update_data: ClassVar[Any] = {"use_tls": False}
 
     @classmethod
     def setUpTestData(cls):

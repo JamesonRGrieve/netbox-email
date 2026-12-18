@@ -2,6 +2,7 @@
 """FilterSet tests against a real DB (no mocks): FK-id scoping, choice filters, and search()."""
 
 from django.test import TestCase
+
 from netbox_email.choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 from netbox_email.filtersets import (
     MailAliasFilterSet,
