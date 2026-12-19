@@ -4,6 +4,9 @@ from netbox.tables import NetBoxTable, columns
 
 from .models import MailAlias, Mailbox, MailDomain, MailRelay
 
+# An empty list shows the table's dash, like a missing value.
+NO_ITEMS = (None, "", list[str]())
+
 
 class MailDomainTable(NetBoxTable):
     name = tables.Column(linkify=True)
@@ -61,7 +64,7 @@ class MailAliasTable(NetBoxTable):
     domain = tables.Column(linkify=True)
     is_active = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_email:mailalias_list")
-    destinations = columns.ArrayColumn()
+    destinations = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = MailAlias
