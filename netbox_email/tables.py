@@ -61,6 +61,7 @@ class MailAliasTable(NetBoxTable):
     domain = tables.Column(linkify=True)
     is_active = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_email:mailalias_list")
+    destinations = columns.ArrayColumn()
 
     class Meta(NetBoxTable.Meta):
         model = MailAlias
