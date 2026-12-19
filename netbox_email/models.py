@@ -12,6 +12,8 @@ values here. ``Mailbox.credential_ref`` / ``MailRelay.credential_ref`` / ``MailD
 are OpenBao PATH references (the netbox-services convention); the secret value stays in OpenBao.
 """
 
+from typing import ClassVar
+
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -51,7 +53,7 @@ class MailDomain(NetBoxModel):
     )
 
     class Meta:
-        ordering = ("name",)
+        ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "Mail Domain"
 
     def __str__(self):
@@ -106,7 +108,7 @@ class Mailbox(NetBoxModel):
     is_active = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ("domain", "local_part")
+        ordering: ClassVar[list[str]] = ["domain", "local_part"]
         verbose_name = "Mailbox"
         verbose_name_plural = "Mailboxes"
         constraints = (
@@ -154,7 +156,7 @@ class MailAlias(NetBoxModel):
     is_active = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ("domain", "source_local_part")
+        ordering: ClassVar[list[str]] = ["domain", "source_local_part"]
         verbose_name = "Mail Alias"
         verbose_name_plural = "Mail Aliases"
         constraints = (
@@ -201,7 +203,7 @@ class MailRelay(NetBoxModel):
     )
 
     class Meta:
-        ordering = ("name",)
+        ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "Mail Relay"
 
     def __str__(self):
