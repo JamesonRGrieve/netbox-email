@@ -1,9 +1,9 @@
 {
     "python_type_errors": 350,
     "python_test_type_errors": 303,
-    "python_type_completeness": 11.655,
+    "python_type_completeness": 14.9184,
     "python_dead_code": 0,
-    "ruff_findings": 48,
+    "ruff_findings": 0,
     "suppressions": 0,
     "todo_unlinked": 0,
     "dry_todo": 0,
