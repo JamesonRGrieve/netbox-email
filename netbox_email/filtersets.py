@@ -18,10 +18,10 @@ if TYPE_CHECKING:
 
 
 class _DomainFilterMixin(NetBoxModelFilterSet):
-    domain_id = django_filters.ModelMultipleChoiceFilter(
+    domain_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="domain", queryset=MailDomain.objects.all(), label="Domain (ID)"
     )
-    domain = django_filters.ModelMultipleChoiceFilter(
+    domain: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="domain__name",
         to_field_name="name",
         queryset=MailDomain.objects.all(),
