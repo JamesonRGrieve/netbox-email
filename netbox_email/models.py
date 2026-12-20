@@ -50,6 +50,7 @@ class MailDomain(NetBoxModel):
         related_name="mail_domains",
         help_text="The netbox-services mail server (Stalwart, etc.) serving this domain.",
     )
+    service_instance_id: int | None
     is_catchall: models.BooleanField[bool] = models.BooleanField(
         default=False, help_text="Route unmatched local parts to a catch-all mailbox."
     )
@@ -174,6 +175,7 @@ class MailAlias(NetBoxModel):
     domain: models.ForeignKey[MailDomain] = models.ForeignKey(
         MailDomain, on_delete=models.CASCADE, related_name="aliases"
     )
+    domain_id: int
     destinations: ArrayField[list[str]] = ArrayField(
         models.CharField(max_length=320),
         default=list,
@@ -222,6 +224,7 @@ class MailRelay(NetBoxModel):
         related_name="mail_relays",
         help_text="The netbox-services instance running this relay (composition link).",
     )
+    service_instance_id: int | None
     sender_domains: ArrayField[list[str]] = ArrayField(
         models.CharField(max_length=253),
         default=list,
