@@ -143,7 +143,7 @@ class Mailbox(NetBoxModel):
         return f"{self.local_part}@{self.domain}"
 
     @property
-    def address(self):
+    def address(self) -> str:
         return f"{self.local_part}@{self.domain.name}".lower()
 
     def clean(self) -> None:
