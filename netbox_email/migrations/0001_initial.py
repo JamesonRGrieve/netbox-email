@@ -3,11 +3,18 @@
 #   python manage.py makemigrations netbox_email --check --dry-run   (on a dev/ephemeral NetBox)
 # Re-confirm against the pinned NetBox 4.6: the MailDomain/MailRelay FK target
 # (netbox_services.serviceinstance) and the ArrayField destinations column.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.contrib.postgres.fields
 import django.db.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 _BASE = [
     ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False)),
@@ -19,15 +26,15 @@ _TAGS = ("tags", taggit.managers.TaggableManager(through="extras.TaggedItem", to
 
 
 class Migration(migrations.Migration):
-    initial = True
-    dependencies = [
+    initial: bool = True
+    dependencies: list[tuple[str, str]] = [
         ("dcim", "0001_initial"),
         ("extras", "0001_initial"),
         ("virtualization", "0001_virtualization"),
         # MailDomain/MailRelay.service_instance FK netbox_services.ServiceInstance — table must exist.
         ("netbox_services", "0001_initial"),
     ]
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="MailDomain",
             fields=[

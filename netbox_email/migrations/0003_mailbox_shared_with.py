@@ -3,16 +3,23 @@
 #   python manage.py makemigrations netbox_email --check --dry-run   (on a dev/ephemeral NetBox)
 # Adds Mailbox.shared_with — the mailboxes whose owners also open this mailbox in their mail client
 # (mirrors send_as_addresses' ArrayField shape).
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.contrib.postgres.fields
 from django.db import migrations, models
 
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
+
 
 class Migration(migrations.Migration):
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("netbox_email", "0002_mailbox_send_as_addresses"),
     ]
 
-    operations = [
+    operations: list[Operation] = [
         migrations.AddField(
             model_name="mailbox",
             name="shared_with",
