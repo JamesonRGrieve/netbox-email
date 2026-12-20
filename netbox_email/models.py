@@ -12,7 +12,7 @@ values here. ``Mailbox.credential_ref`` / ``MailRelay.credential_ref`` / ``MailD
 are OpenBao PATH references (the netbox-services convention); the secret value stays in OpenBao.
 """
 
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
@@ -81,6 +81,9 @@ class Mailbox(NetBoxModel):
     NULL = no quota (server default)."""
 
     local_part = models.CharField(max_length=255, help_text="The part before the '@'.")
+    if TYPE_CHECKING:
+        domain_id: int
+
     domain = models.ForeignKey(MailDomain, on_delete=models.CASCADE, related_name="mailboxes")
     mailbox_type = models.CharField(max_length=16, choices=MailboxTypeChoices, default=MailboxTypeChoices.INDIVIDUAL)
     display_name = models.CharField(max_length=255, blank=True)

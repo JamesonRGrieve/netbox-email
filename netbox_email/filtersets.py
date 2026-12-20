@@ -28,9 +28,6 @@ class _DomainFilterMixin(NetBoxModelFilterSet):
         label="Domain (name)",
     )
 
-    class Meta:
-        abstract = True
-
 
 class MailDomainFilterSet(NetBoxModelFilterSet):
     domain_type = django_filters.MultipleChoiceFilter(choices=MailDomainTypeChoices)
