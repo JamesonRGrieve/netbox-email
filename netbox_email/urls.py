@@ -1,11 +1,36 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django.urls import path
-from netbox.views.generic import ObjectChangeLogView, ObjectJournalView
+from netbox.views.generic import (
+    BulkDeleteView,
+    ObjectChangeLogView,
+    ObjectDeleteView,
+    ObjectEditView,
+    ObjectJournalView,
+    ObjectListView,
+    ObjectView,
+)
 
 from . import models, views
 
+if TYPE_CHECKING:
+    from django.db.models import Model
+    from django.urls import URLPattern
 
-def _routes(slug, name, model, list_view, edit_view, detail_view, delete_view, bulk_delete_view):
+
+def _routes(
+    slug: str,
+    name: str,
+    model: type[Model],
+    list_view: type[ObjectListView],
+    edit_view: type[ObjectEditView],
+    detail_view: type[ObjectView],
+    delete_view: type[ObjectDeleteView],
+    bulk_delete_view: type[BulkDeleteView],
+) -> list[URLPattern]:
     return [
         path(f"{slug}/", list_view.as_view(), name=f"{name}_list"),
         path(f"{slug}/add/", edit_view.as_view(), name=f"{name}_add"),

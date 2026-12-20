@@ -10,7 +10,7 @@ from netbox_email.choices import MailboxTypeChoices, MailDomainTypeChoices, Rela
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
 
 
-def make_domain(name="example.com", domain_type=MailDomainTypeChoices.LOCAL):
+def make_domain(name: str = "example.com", domain_type: str = MailDomainTypeChoices.LOCAL) -> MailDomain:
     return MailDomain.objects.create(name=name, domain_type=domain_type)
 
 

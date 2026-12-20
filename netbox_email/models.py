@@ -71,7 +71,7 @@ class MailDomain(NetBoxModel):
     def get_absolute_url(self):
         return reverse("plugins:netbox_email:maildomain", args=[self.pk])
 
-    def get_domain_type_color(self):
+    def get_domain_type_color(self) -> str | None:
         return MailDomainTypeChoices.colors.get(self.domain_type)
 
 
@@ -137,7 +137,7 @@ class Mailbox(NetBoxModel):
     def get_absolute_url(self):
         return reverse("plugins:netbox_email:mailbox", args=[self.pk])
 
-    def get_mailbox_type_color(self):
+    def get_mailbox_type_color(self) -> str | None:
         return MailboxTypeChoices.colors.get(self.mailbox_type)
 
 
@@ -220,5 +220,5 @@ class MailRelay(NetBoxModel):
     def get_absolute_url(self):
         return reverse("plugins:netbox_email:mailrelay", args=[self.pk])
 
-    def get_auth_type_color(self):
+    def get_auth_type_color(self) -> str | None:
         return RelayAuthChoices.colors.get(self.auth_type)
