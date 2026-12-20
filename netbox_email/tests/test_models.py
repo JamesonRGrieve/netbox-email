@@ -50,6 +50,8 @@ class MailDomainModelTest(TestCase):
 
 
 class MailboxModelTest(TestCase):
+    domain: MailDomain
+
     @classmethod
     def setUpTestData(cls):
         cls.domain = make_domain("box.example")
@@ -121,6 +123,8 @@ class MailboxModelTest(TestCase):
 
 
 class MailAliasModelTest(TestCase):
+    domain: MailDomain
+
     @classmethod
     def setUpTestData(cls):
         cls.domain = make_domain("alias.example")

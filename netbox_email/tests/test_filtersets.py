@@ -15,6 +15,8 @@ from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
 
 class MailDomainFilterSetTest(TestCase):
     queryset = MailDomain.objects.all()
+    d1: MailDomain
+    d2: MailDomain
 
     @classmethod
     def setUpTestData(cls):
@@ -29,6 +31,9 @@ class MailDomainFilterSetTest(TestCase):
 
 
 class MailboxFilterSetTest(TestCase):
+    d1: MailDomain
+    d2: MailDomain
+
     @classmethod
     def setUpTestData(cls):
         cls.d1 = MailDomain.objects.create(name="d1.example")
@@ -52,6 +57,9 @@ class MailboxFilterSetTest(TestCase):
 
 
 class MailAliasFilterSetTest(TestCase):
+    d1: MailDomain
+    d2: MailDomain
+
     @classmethod
     def setUpTestData(cls):
         cls.d1 = MailDomain.objects.create(name="a1.example")
