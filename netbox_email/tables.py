@@ -11,7 +11,7 @@ NO_ITEMS = (None, "", list[str]())
 
 
 class MailDomainTable(NetBoxTable):
-    name = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
     domain_type: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
     service_instance: tables.Column = tables.Column(linkify=True)
     is_catchall: columns.BooleanColumn = columns.BooleanColumn()
@@ -85,7 +85,7 @@ class MailAliasTable(NetBoxTable):
 
 
 class MailRelayTable(NetBoxTable):
-    name = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
     auth_type: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
     service_instance: tables.Column = tables.Column(linkify=True)
     use_tls: columns.BooleanColumn = columns.BooleanColumn()

@@ -12,7 +12,7 @@ from .models import MailAlias, Mailbox, MailDomain, MailRelay
 
 
 class MailDomainForm(NetBoxModelForm):
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("name", "domain_type", "service_instance", "is_catchall", "catchall_address", name="Domain"),
         FieldSet("dkim_selector", "dkim_key_ref", name="DKIM"),
     )
@@ -44,7 +44,7 @@ class MailboxForm(NetBoxModelForm):
         help_text="Comma-separated addresses of the mailboxes whose owners also open this mailbox.",
     )
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("local_part", "domain", "mailbox_type", "display_name", name="Mailbox"),
         FieldSet("quota_mb", "credential_ref", "is_active", name="Quota / auth"),
         FieldSet("send_as_addresses", name="Send-as identities"),
@@ -75,7 +75,9 @@ class MailAliasForm(NetBoxModelForm):
         help_text="Comma-separated destination addresses.",
     )
 
-    fieldsets = (FieldSet("source_local_part", "domain", "destinations", "is_active", name="Alias"),)
+    fieldsets: tuple[FieldSet, ...] = (
+        FieldSet("source_local_part", "domain", "destinations", "is_active", name="Alias"),
+    )
 
     class Meta:
         model = MailAlias
@@ -89,7 +91,7 @@ class MailRelayForm(NetBoxModelForm):
         help_text="Comma-separated sender domains whose outbound mail leaves through this relay.",
     )
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("name", "upstream_host", "upstream_port", "use_tls", name="Relay"),
         FieldSet("auth_type", "credential_ref", "service_instance", name="Auth"),
         FieldSet("sender_domains", name="Routing"),

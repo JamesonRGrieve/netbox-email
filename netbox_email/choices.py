@@ -2,6 +2,11 @@
 """Choice sets for the email-infrastructure models. Values match the on-server tokens verbatim
 (domain authority mode, mailbox kind, SMTP relay auth mechanism)."""
 
+from __future__ import annotations
+
+from collections.abc import Sequence
+from typing import Any, ClassVar
+
 from utilities.choices import ChoiceSet
 
 
@@ -13,7 +18,7 @@ class MailDomainTypeChoices(ChoiceSet):
     LOCAL = "local"
     RELAY = "relay"
     ALIAS = "alias"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (LOCAL, "Local", "green"),
         (RELAY, "Relay", "blue"),
         (ALIAS, "Alias", "orange"),
@@ -27,7 +32,7 @@ class MailboxTypeChoices(ChoiceSet):
     INDIVIDUAL = "individual"
     GROUP = "group"
     SHARED = "shared"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (INDIVIDUAL, "Individual", "green"),
         (GROUP, "Group", "purple"),
         (SHARED, "Shared", "blue"),
@@ -41,7 +46,7 @@ class RelayAuthChoices(ChoiceSet):
     PLAIN = "plain"
     LOGIN = "login"
     CRAM_MD5 = "cram_md5"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (NONE, "None", "gray"),
         (PLAIN, "PLAIN", "blue"),
         (LOGIN, "LOGIN", "cyan"),
