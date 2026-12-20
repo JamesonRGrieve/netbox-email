@@ -19,14 +19,14 @@ class MailDomainFilterSetTest(TestCase):
     d2: MailDomain
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = MailDomain.objects.create(name="local.example", domain_type=MailDomainTypeChoices.LOCAL)
         cls.d2 = MailDomain.objects.create(name="relay.example", domain_type=MailDomainTypeChoices.RELAY)
 
-    def test_domain_type(self):
+    def test_domain_type(self) -> None:
         self.assertEqual(MailDomainFilterSet({"domain_type": ["relay"]}, self.queryset).qs.count(), 1)
 
-    def test_search(self):
+    def test_search(self) -> None:
         self.assertEqual(MailDomainFilterSet({"q": "local.example"}, self.queryset).qs.count(), 1)
 
 
@@ -35,7 +35,7 @@ class MailboxFilterSetTest(TestCase):
     d2: MailDomain
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = MailDomain.objects.create(name="d1.example")
         cls.d2 = MailDomain.objects.create(name="d2.example")
         Mailbox.objects.bulk_create(
@@ -46,13 +46,13 @@ class MailboxFilterSetTest(TestCase):
             ]
         )
 
-    def test_domain_scope(self):
+    def test_domain_scope(self) -> None:
         self.assertEqual(MailboxFilterSet({"domain_id": [self.d1.pk]}, Mailbox.objects.all()).qs.count(), 2)
 
-    def test_mailbox_type(self):
+    def test_mailbox_type(self) -> None:
         self.assertEqual(MailboxFilterSet({"mailbox_type": ["shared"]}, Mailbox.objects.all()).qs.count(), 1)
 
-    def test_search(self):
+    def test_search(self) -> None:
         self.assertEqual(MailboxFilterSet({"q": "cy"}, Mailbox.objects.all()).qs.count(), 1)
 
 
@@ -61,7 +61,7 @@ class MailAliasFilterSetTest(TestCase):
     d2: MailDomain
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = MailDomain.objects.create(name="a1.example")
         cls.d2 = MailDomain.objects.create(name="a2.example")
         MailAlias.objects.bulk_create(
@@ -72,10 +72,10 @@ class MailAliasFilterSetTest(TestCase):
             ]
         )
 
-    def test_domain_scope(self):
+    def test_domain_scope(self) -> None:
         self.assertEqual(MailAliasFilterSet({"domain_id": [self.d1.pk]}, MailAlias.objects.all()).qs.count(), 2)
 
-    def test_search_source(self):
+    def test_search_source(self) -> None:
         self.assertEqual(MailAliasFilterSet({"q": "ops"}, MailAlias.objects.all()).qs.count(), 1)
 
 
@@ -83,12 +83,12 @@ class MailRelayFilterSetTest(TestCase):
     queryset = MailRelay.objects.all()
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         MailRelay.objects.create(name="r-plain", upstream_host="plain.example", auth_type=RelayAuthChoices.PLAIN)
         MailRelay.objects.create(name="r-cram", upstream_host="cram.example", auth_type=RelayAuthChoices.CRAM_MD5)
 
-    def test_auth_type(self):
+    def test_auth_type(self) -> None:
         self.assertEqual(MailRelayFilterSet({"auth_type": ["cram_md5"]}, self.queryset).qs.count(), 1)
 
-    def test_search(self):
+    def test_search(self) -> None:
         self.assertEqual(MailRelayFilterSet({"q": "plain.example"}, self.queryset).qs.count(), 1)

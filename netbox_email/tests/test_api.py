@@ -39,7 +39,7 @@ class MailDomainAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"is_catchall": True, "catchall_address": "postmaster@example.net"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         MailDomain.objects.bulk_create(
             [
                 MailDomain(name="exist-a.example"),
@@ -65,7 +65,7 @@ class MailboxAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"is_active": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         d = MailDomain.objects.create(name="box.example")
         Mailbox.objects.bulk_create(
             [
@@ -93,7 +93,7 @@ class MailAliasAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"is_active": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         d = MailDomain.objects.create(name="alias.example")
         MailAlias.objects.bulk_create(
             [
@@ -115,7 +115,7 @@ class MailRelayAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"use_tls": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         MailRelay.objects.bulk_create(
             [
                 MailRelay(name="rel-a", upstream_host="a.example"),

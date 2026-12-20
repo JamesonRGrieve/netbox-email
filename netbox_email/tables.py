@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 
@@ -10,10 +12,10 @@ NO_ITEMS = (None, "", list[str]())
 
 class MailDomainTable(NetBoxTable):
     name = tables.Column(linkify=True)
-    domain_type = columns.ChoiceFieldColumn()
-    service_instance = tables.Column(linkify=True)
-    is_catchall = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_email:maildomain_list")
+    domain_type: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    service_instance: tables.Column = tables.Column(linkify=True)
+    is_catchall: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_email:maildomain_list")
 
     class Meta(NetBoxTable.Meta):
         model = MailDomain
@@ -34,11 +36,11 @@ class MailDomainTable(NetBoxTable):
 
 
 class MailboxTable(NetBoxTable):
-    local_part = tables.Column(linkify=True)
-    domain = tables.Column(linkify=True)
-    mailbox_type = columns.ChoiceFieldColumn()
-    is_active = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_email:mailbox_list")
+    local_part: tables.Column = tables.Column(linkify=True)
+    domain: tables.Column = tables.Column(linkify=True)
+    mailbox_type: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    is_active: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_email:mailbox_list")
 
     class Meta(NetBoxTable.Meta):
         model = Mailbox
@@ -60,11 +62,11 @@ class MailboxTable(NetBoxTable):
 
 
 class MailAliasTable(NetBoxTable):
-    source_local_part = tables.Column(linkify=True)
-    domain = tables.Column(linkify=True)
-    is_active = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_email:mailalias_list")
-    destinations = columns.ArrayColumn(empty_values=NO_ITEMS)
+    source_local_part: tables.Column = tables.Column(linkify=True)
+    domain: tables.Column = tables.Column(linkify=True)
+    is_active: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_email:mailalias_list")
+    destinations: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = MailAlias
@@ -84,10 +86,10 @@ class MailAliasTable(NetBoxTable):
 
 class MailRelayTable(NetBoxTable):
     name = tables.Column(linkify=True)
-    auth_type = columns.ChoiceFieldColumn()
-    service_instance = tables.Column(linkify=True)
-    use_tls = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_email:mailrelay_list")
+    auth_type: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    service_instance: tables.Column = tables.Column(linkify=True)
+    use_tls: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_email:mailrelay_list")
 
     class Meta(NetBoxTable.Meta):
         model = MailRelay

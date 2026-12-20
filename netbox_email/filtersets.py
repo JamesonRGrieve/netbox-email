@@ -30,7 +30,9 @@ class _DomainFilterMixin(NetBoxModelFilterSet):
 
 
 class MailDomainFilterSet(NetBoxModelFilterSet):
-    domain_type = django_filters.MultipleChoiceFilter(choices=MailDomainTypeChoices)
+    domain_type: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=MailDomainTypeChoices
+    )
 
     class Meta:
         model = MailDomain
@@ -41,7 +43,7 @@ class MailDomainFilterSet(NetBoxModelFilterSet):
 
 
 class MailboxFilterSet(_DomainFilterMixin):
-    mailbox_type = django_filters.MultipleChoiceFilter(choices=MailboxTypeChoices)
+    mailbox_type: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=MailboxTypeChoices)
 
     class Meta:
         model = Mailbox
@@ -65,7 +67,7 @@ class MailAliasFilterSet(_DomainFilterMixin):
 
 
 class MailRelayFilterSet(NetBoxModelFilterSet):
-    auth_type = django_filters.MultipleChoiceFilter(choices=RelayAuthChoices)
+    auth_type: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=RelayAuthChoices)
 
     class Meta:
         model = MailRelay

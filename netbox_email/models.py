@@ -12,6 +12,8 @@ values here. ``Mailbox.credential_ref`` / ``MailRelay.credential_ref`` / ``MailD
 are OpenBao PATH references (the netbox-services convention); the secret value stays in OpenBao.
 """
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING, ClassVar
 
 from django.contrib.postgres.fields import ArrayField
@@ -31,8 +33,12 @@ class MailDomain(NetBoxModel):
     unmatched local parts to a catch-all. ``dkim_key_ref`` is an OpenBao PATH to the DKIM private
     key — never the key material."""
 
-    name = models.CharField(max_length=255, unique=True, help_text="The mail domain (e.g. example.com).")
-    domain_type = models.CharField(max_length=16, choices=MailDomainTypeChoices, default=MailDomainTypeChoices.LOCAL)
+    name: models.CharField[str] = models.CharField(
+        max_length=255, unique=True, help_text="The mail domain (e.g. example.com)."
+    )
+    domain_type: models.CharField[str] = models.CharField(
+        max_length=16, choices=MailDomainTypeChoices, default=MailDomainTypeChoices.LOCAL
+    )
     service_instance = models.ForeignKey(
         "netbox_services.ServiceInstance",
         on_delete=models.SET_NULL,
@@ -41,14 +47,18 @@ class MailDomain(NetBoxModel):
         related_name="mail_domains",
         help_text="The netbox-services mail server (Stalwart, etc.) serving this domain.",
     )
-    is_catchall = models.BooleanField(default=False, help_text="Route unmatched local parts to a catch-all mailbox.")
-    catchall_address = models.CharField(
+    is_catchall: models.BooleanField[bool] = models.BooleanField(
+        default=False, help_text="Route unmatched local parts to a catch-all mailbox."
+    )
+    catchall_address: models.CharField[str] = models.CharField(
         max_length=254,
         blank=True,
         help_text="The address that receives mail for unmatched local parts (required when is_catchall).",
     )
-    dkim_selector = models.CharField(max_length=63, blank=True, help_text="DKIM selector (the s= tag, e.g. 'default').")
-    dkim_key_ref = models.CharField(
+    dkim_selector: models.CharField[str] = models.CharField(
+        max_length=63, blank=True, help_text="DKIM selector (the s= tag, e.g. 'default')."
+    )
+    dkim_key_ref: models.CharField[str] = models.CharField(
         max_length=255, blank=True, help_text="OpenBao path for the DKIM private key — NEVER the key."
     )
 
@@ -56,10 +66,10 @@ class MailDomain(NetBoxModel):
         ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "Mail Domain"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.is_catchall and not self.catchall_address:
             raise ValidationError(
@@ -68,7 +78,7 @@ class MailDomain(NetBoxModel):
         if self.catchall_address and "@" not in self.catchall_address:
             raise ValidationError({"catchall_address": "Must be a full address (local@domain)."})
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_email:maildomain", args=[self.pk])
 
     def get_domain_type_color(self) -> str | None:
@@ -80,18 +90,24 @@ class Mailbox(NetBoxModel):
     ``local_part@domain``. ``credential_ref`` is an OpenBao PATH — never the password. ``quota_mb``
     NULL = no quota (server default)."""
 
-    local_part = models.CharField(max_length=255, help_text="The part before the '@'.")
+    local_part: models.CharField[str] = models.CharField(max_length=255, help_text="The part before the '@'.")
     if TYPE_CHECKING:
         domain_id: int
 
-    domain = models.ForeignKey(MailDomain, on_delete=models.CASCADE, related_name="mailboxes")
-    mailbox_type = models.CharField(max_length=16, choices=MailboxTypeChoices, default=MailboxTypeChoices.INDIVIDUAL)
-    display_name = models.CharField(max_length=255, blank=True)
-    quota_mb = models.PositiveIntegerField(null=True, blank=True, help_text="Quota in MiB (NULL = server default).")
-    credential_ref = models.CharField(
+    domain: models.ForeignKey[MailDomain] = models.ForeignKey(
+        MailDomain, on_delete=models.CASCADE, related_name="mailboxes"
+    )
+    mailbox_type: models.CharField[str] = models.CharField(
+        max_length=16, choices=MailboxTypeChoices, default=MailboxTypeChoices.INDIVIDUAL
+    )
+    display_name: models.CharField[str] = models.CharField(max_length=255, blank=True)
+    quota_mb: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(
+        null=True, blank=True, help_text="Quota in MiB (NULL = server default)."
+    )
+    credential_ref: models.CharField[str] = models.CharField(
         max_length=255, blank=True, help_text="OpenBao path for the password — NEVER the secret."
     )
-    send_as_addresses = ArrayField(
+    send_as_addresses: ArrayField[list[str]] = ArrayField(
         models.CharField(max_length=320),
         default=list,
         blank=True,
@@ -99,7 +115,7 @@ class Mailbox(NetBoxModel):
         "and send from each with the domain's DKIM authority (the mail server's account-alias set, e.g. "
         "Stalwart x:Account aliases). Full addresses, distinct from a forwarding MailAlias.",
     )
-    shared_with = ArrayField(
+    shared_with: ArrayField[list[str]] = ArrayField(
         models.CharField(max_length=320),
         default=list,
         blank=True,
@@ -108,7 +124,7 @@ class Mailbox(NetBoxModel):
         "(e.g. a second personal mailbox, or a shared mailbox for several people). Each entry must be another "
         "mailbox defined here.",
     )
-    is_active = models.BooleanField(default=True)
+    is_active: models.BooleanField[bool] = models.BooleanField(default=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["domain", "local_part"]
@@ -120,14 +136,14 @@ class Mailbox(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.local_part}@{self.domain}"
 
     @property
     def address(self):
         return f"{self.local_part}@{self.domain.name}".lower()
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         wanted = [a.strip().lower() for a in self.shared_with]
         if self.domain_id and self.address in wanted:
@@ -137,7 +153,7 @@ class Mailbox(NetBoxModel):
         if unknown:
             raise ValidationError({"shared_with": f"Not a defined mailbox: {', '.join(unknown)}"})
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_email:mailbox", args=[self.pk])
 
     def get_mailbox_type_color(self) -> str | None:
@@ -149,14 +165,18 @@ class MailAlias(NetBoxModel):
     ``destinations``. The destinations are arbitrary addresses (local or remote), stored as a Postgres
     array — the mail server's virtual-alias map."""
 
-    source_local_part = models.CharField(max_length=255, help_text="The alias local part (before the '@').")
-    domain = models.ForeignKey(MailDomain, on_delete=models.CASCADE, related_name="aliases")
-    destinations = ArrayField(
+    source_local_part: models.CharField[str] = models.CharField(
+        max_length=255, help_text="The alias local part (before the '@')."
+    )
+    domain: models.ForeignKey[MailDomain] = models.ForeignKey(
+        MailDomain, on_delete=models.CASCADE, related_name="aliases"
+    )
+    destinations: ArrayField[list[str]] = ArrayField(
         models.CharField(max_length=320),
         default=list,
         help_text="Destination addresses mail is forwarded to.",
     )
-    is_active = models.BooleanField(default=True)
+    is_active: models.BooleanField[bool] = models.BooleanField(default=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["domain", "source_local_part"]
@@ -169,10 +189,10 @@ class MailAlias(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.source_local_part}@{self.domain}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_email:mailalias", args=[self.pk])
 
 
@@ -181,14 +201,16 @@ class MailRelay(NetBoxModel):
     SMTP AUTH mechanism; ``credential_ref`` is an OpenBao PATH to the relay credential (never the
     secret). Optionally linked to the ``netbox_services.ServiceInstance`` that runs the relay."""
 
-    name = models.CharField(max_length=100, unique=True)
-    upstream_host = models.CharField(max_length=255, help_text="Upstream smarthost hostname/IP.")
-    upstream_port = models.PositiveIntegerField(default=DEFAULT_SUBMISSION_PORT)
-    auth_type = models.CharField(max_length=16, choices=RelayAuthChoices, default=RelayAuthChoices.PLAIN)
-    credential_ref = models.CharField(
+    name: models.CharField[str] = models.CharField(max_length=100, unique=True)
+    upstream_host: models.CharField[str] = models.CharField(max_length=255, help_text="Upstream smarthost hostname/IP.")
+    upstream_port: models.PositiveIntegerField[int] = models.PositiveIntegerField(default=DEFAULT_SUBMISSION_PORT)
+    auth_type: models.CharField[str] = models.CharField(
+        max_length=16, choices=RelayAuthChoices, default=RelayAuthChoices.PLAIN
+    )
+    credential_ref: models.CharField[str] = models.CharField(
         max_length=255, blank=True, help_text="OpenBao path for the relay credential — NEVER the secret."
     )
-    use_tls = models.BooleanField(default=True)
+    use_tls: models.BooleanField[bool] = models.BooleanField(default=True)
     service_instance = models.ForeignKey(
         "netbox_services.ServiceInstance",
         on_delete=models.SET_NULL,
@@ -197,7 +219,7 @@ class MailRelay(NetBoxModel):
         related_name="mail_relays",
         help_text="The netbox-services instance running this relay (composition link).",
     )
-    sender_domains = ArrayField(
+    sender_domains: ArrayField[list[str]] = ArrayField(
         models.CharField(max_length=253),
         default=list,
         blank=True,
@@ -209,10 +231,10 @@ class MailRelay(NetBoxModel):
         ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "Mail Relay"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         wanted = {d.strip().lower() for d in self.sender_domains}
         claimed = {d.lower(): r.name for r in MailRelay.objects.exclude(pk=self.pk) for d in r.sender_domains}
@@ -220,7 +242,7 @@ class MailRelay(NetBoxModel):
         if taken:
             raise ValidationError({"sender_domains": f"Already routed through another relay: {', '.join(taken)}"})
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_email:mailrelay", args=[self.pk])
 
     def get_auth_type_color(self) -> str | None:

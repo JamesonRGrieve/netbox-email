@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
 from django import forms
 from django.contrib.postgres.forms import SimpleArrayField
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
@@ -30,13 +32,13 @@ class MailDomainForm(NetBoxModelForm):
 
 
 class MailboxForm(NetBoxModelForm):
-    domain = DynamicModelChoiceField(queryset=MailDomain.objects.all())
-    send_as_addresses = SimpleArrayField(
+    domain: DynamicModelChoiceField = DynamicModelChoiceField(queryset=MailDomain.objects.all())
+    send_as_addresses: SimpleArrayField = SimpleArrayField(
         forms.CharField(max_length=320),
         required=False,
         help_text="Comma-separated addresses this account owns as send-as identities.",
     )
-    shared_with = SimpleArrayField(
+    shared_with: SimpleArrayField = SimpleArrayField(
         forms.CharField(max_length=320),
         required=False,
         help_text="Comma-separated addresses of the mailboxes whose owners also open this mailbox.",
@@ -66,8 +68,8 @@ class MailboxForm(NetBoxModelForm):
 
 
 class MailAliasForm(NetBoxModelForm):
-    domain = DynamicModelChoiceField(queryset=MailDomain.objects.all())
-    destinations = SimpleArrayField(
+    domain: DynamicModelChoiceField = DynamicModelChoiceField(queryset=MailDomain.objects.all())
+    destinations: SimpleArrayField = SimpleArrayField(
         forms.CharField(max_length=320),
         required=False,
         help_text="Comma-separated destination addresses.",
@@ -81,7 +83,7 @@ class MailAliasForm(NetBoxModelForm):
 
 
 class MailRelayForm(NetBoxModelForm):
-    sender_domains = SimpleArrayField(
+    sender_domains: SimpleArrayField = SimpleArrayField(
         forms.CharField(max_length=253),
         required=False,
         help_text="Comma-separated sender domains whose outbound mail leaves through this relay.",
@@ -110,28 +112,32 @@ class MailRelayForm(NetBoxModelForm):
 
 class MailDomainFilterForm(NetBoxModelFilterSetForm):
     model = MailDomain
-    domain_type = forms.MultipleChoiceField(choices=MailDomainTypeChoices, required=False)
-    is_catchall = forms.NullBooleanField(required=False)
-    tag = TagFilterField(MailDomain)
+    domain_type: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=MailDomainTypeChoices, required=False)
+    is_catchall: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(MailDomain)
 
 
 class MailboxFilterForm(NetBoxModelFilterSetForm):
     model = Mailbox
-    domain_id = DynamicModelMultipleChoiceField(queryset=MailDomain.objects.all(), required=False, label="Domain")
-    mailbox_type = forms.MultipleChoiceField(choices=MailboxTypeChoices, required=False)
-    is_active = forms.NullBooleanField(required=False)
-    tag = TagFilterField(Mailbox)
+    domain_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=MailDomain.objects.all(), required=False, label="Domain"
+    )
+    mailbox_type: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=MailboxTypeChoices, required=False)
+    is_active: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(Mailbox)
 
 
 class MailAliasFilterForm(NetBoxModelFilterSetForm):
     model = MailAlias
-    domain_id = DynamicModelMultipleChoiceField(queryset=MailDomain.objects.all(), required=False, label="Domain")
-    is_active = forms.NullBooleanField(required=False)
-    tag = TagFilterField(MailAlias)
+    domain_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=MailDomain.objects.all(), required=False, label="Domain"
+    )
+    is_active: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(MailAlias)
 
 
 class MailRelayFilterForm(NetBoxModelFilterSetForm):
     model = MailRelay
-    auth_type = forms.MultipleChoiceField(choices=RelayAuthChoices, required=False)
-    use_tls = forms.NullBooleanField(required=False)
-    tag = TagFilterField(MailRelay)
+    auth_type: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=RelayAuthChoices, required=False)
+    use_tls: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(MailRelay)
