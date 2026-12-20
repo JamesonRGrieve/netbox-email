@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """FilterSet tests against a real DB (no mocks): FK-id scoping, choice filters, and search()."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django.test import TestCase
 
 from netbox_email.choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
@@ -12,9 +16,12 @@ from netbox_email.filtersets import (
 )
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
 
+if TYPE_CHECKING:
+    from django.db.models import QuerySet
+
 
 class MailDomainFilterSetTest(TestCase):
-    queryset = MailDomain.objects.all()
+    queryset: QuerySet[MailDomain] = MailDomain.objects.all()
     d1: MailDomain
     d2: MailDomain
 
@@ -80,7 +87,7 @@ class MailAliasFilterSetTest(TestCase):
 
 
 class MailRelayFilterSetTest(TestCase):
-    queryset = MailRelay.objects.all()
+    queryset: QuerySet[MailRelay] = MailRelay.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:

@@ -48,7 +48,7 @@ def _routes(
     ]
 
 
-urlpatterns = [
+urlpatterns: list[URLPattern] = [
     *_routes(
         "domains",
         "maildomain",

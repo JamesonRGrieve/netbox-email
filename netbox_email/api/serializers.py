@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from __future__ import annotations
 
+from typing import Any
+
 from netbox.api.serializers import NetBoxModelSerializer
 from netbox_services.api.serializers import ServiceInstanceSerializer
 from rest_framework import serializers
@@ -9,14 +11,14 @@ from ..models import MailAlias, Mailbox, MailDomain, MailRelay
 
 
 class MailDomainSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_email-api:maildomain-detail")
+    url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_email-api:maildomain-detail")
     service_instance: ServiceInstanceSerializer = ServiceInstanceSerializer(
         nested=True, required=False, allow_null=True
     )
 
     class Meta:
         model = MailDomain
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -32,16 +34,16 @@ class MailDomainSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "name", "domain_type")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "name", "domain_type")
 
 
 class MailboxSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_email-api:mailbox-detail")
+    url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_email-api:mailbox-detail")
     domain: MailDomainSerializer = MailDomainSerializer(nested=True)
 
     class Meta:
         model = Mailbox
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -59,16 +61,16 @@ class MailboxSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "local_part", "domain")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "local_part", "domain")
 
 
 class MailAliasSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_email-api:mailalias-detail")
+    url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_email-api:mailalias-detail")
     domain: MailDomainSerializer = MailDomainSerializer(nested=True)
 
     class Meta:
         model = MailAlias
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -81,18 +83,18 @@ class MailAliasSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "source_local_part", "domain")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "source_local_part", "domain")
 
 
 class MailRelaySerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_email-api:mailrelay-detail")
+    url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_email-api:mailrelay-detail")
     service_instance: ServiceInstanceSerializer = ServiceInstanceSerializer(
         nested=True, required=False, allow_null=True
     )
 
     class Meta:
         model = MailRelay
-        fields = (
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -109,4 +111,4 @@ class MailRelaySerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "name", "upstream_host")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "name", "upstream_host")

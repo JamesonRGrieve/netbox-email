@@ -24,6 +24,9 @@ from netbox.models import NetBoxModel
 
 from .choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 
+if TYPE_CHECKING:
+    from netbox_services.models import ServiceInstance
+
 DEFAULT_SUBMISSION_PORT = 587
 
 
@@ -39,7 +42,7 @@ class MailDomain(NetBoxModel):
     domain_type: models.CharField[str] = models.CharField(
         max_length=16, choices=MailDomainTypeChoices, default=MailDomainTypeChoices.LOCAL
     )
-    service_instance = models.ForeignKey(
+    service_instance: models.ForeignKey[ServiceInstance | None] = models.ForeignKey(
         "netbox_services.ServiceInstance",
         on_delete=models.SET_NULL,
         null=True,
@@ -130,7 +133,7 @@ class Mailbox(NetBoxModel):
         ordering: ClassVar[list[str]] = ["domain", "local_part"]
         verbose_name = "Mailbox"
         verbose_name_plural = "Mailboxes"
-        constraints = (
+        constraints: tuple[models.UniqueConstraint, ...] = (
             models.UniqueConstraint(
                 fields=["local_part", "domain"], name="netbox_email_mailbox_unique_local_part_domain"
             ),
@@ -182,7 +185,7 @@ class MailAlias(NetBoxModel):
         ordering: ClassVar[list[str]] = ["domain", "source_local_part"]
         verbose_name = "Mail Alias"
         verbose_name_plural = "Mail Aliases"
-        constraints = (
+        constraints: tuple[models.UniqueConstraint, ...] = (
             models.UniqueConstraint(
                 fields=["source_local_part", "domain"],
                 name="netbox_email_mailalias_unique_source_domain",
@@ -211,7 +214,7 @@ class MailRelay(NetBoxModel):
         max_length=255, blank=True, help_text="OpenBao path for the relay credential — NEVER the secret."
     )
     use_tls: models.BooleanField[bool] = models.BooleanField(default=True)
-    service_instance = models.ForeignKey(
+    service_instance: models.ForeignKey[ServiceInstance | None] = models.ForeignKey(
         "netbox_services.ServiceInstance",
         on_delete=models.SET_NULL,
         null=True,

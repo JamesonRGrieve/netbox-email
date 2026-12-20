@@ -19,7 +19,7 @@ class MailDomainForm(NetBoxModelForm):
 
     class Meta:
         model = MailDomain
-        fields = (
+        fields: tuple[str, ...] = (
             "name",
             "domain_type",
             "service_instance",
@@ -53,7 +53,7 @@ class MailboxForm(NetBoxModelForm):
 
     class Meta:
         model = Mailbox
-        fields = (
+        fields: tuple[str, ...] = (
             "local_part",
             "domain",
             "mailbox_type",
@@ -81,7 +81,7 @@ class MailAliasForm(NetBoxModelForm):
 
     class Meta:
         model = MailAlias
-        fields = ("source_local_part", "domain", "destinations", "is_active", "tags")
+        fields: tuple[str, ...] = ("source_local_part", "domain", "destinations", "is_active", "tags")
 
 
 class MailRelayForm(NetBoxModelForm):
@@ -99,7 +99,7 @@ class MailRelayForm(NetBoxModelForm):
 
     class Meta:
         model = MailRelay
-        fields = (
+        fields: tuple[str, ...] = (
             "name",
             "upstream_host",
             "upstream_port",

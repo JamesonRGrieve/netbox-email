@@ -36,7 +36,14 @@ class MailDomainFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = MailDomain
-        fields = ("id", "name", "is_catchall", "catchall_address", "dkim_selector", "service_instance_id")
+        fields: tuple[str, ...] = (
+            "id",
+            "name",
+            "is_catchall",
+            "catchall_address",
+            "dkim_selector",
+            "service_instance_id",
+        )
 
     def search(self, queryset: QuerySet[MailDomain], name: str, value: str) -> QuerySet[MailDomain]:
         return queryset.filter(Q(name__icontains=value) | Q(dkim_selector__icontains=value))
@@ -47,7 +54,7 @@ class MailboxFilterSet(_DomainFilterMixin):
 
     class Meta:
         model = Mailbox
-        fields = ("id", "local_part", "display_name", "quota_mb", "credential_ref", "is_active")
+        fields: tuple[str, ...] = ("id", "local_part", "display_name", "quota_mb", "credential_ref", "is_active")
 
     def search(self, queryset: QuerySet[Mailbox], name: str, value: str) -> QuerySet[Mailbox]:
         return queryset.filter(
@@ -58,7 +65,7 @@ class MailboxFilterSet(_DomainFilterMixin):
 class MailAliasFilterSet(_DomainFilterMixin):
     class Meta:
         model = MailAlias
-        fields = ("id", "source_local_part", "is_active")
+        fields: tuple[str, ...] = ("id", "source_local_part", "is_active")
 
     def search(self, queryset: QuerySet[MailAlias], name: str, value: str) -> QuerySet[MailAlias]:
         return queryset.filter(
@@ -71,7 +78,7 @@ class MailRelayFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = MailRelay
-        fields = ("id", "name", "upstream_host", "upstream_port", "use_tls", "service_instance_id")
+        fields: tuple[str, ...] = ("id", "name", "upstream_host", "upstream_port", "use_tls", "service_instance_id")
 
     def search(self, queryset: QuerySet[MailRelay], name: str, value: str) -> QuerySet[MailRelay]:
         return queryset.filter(Q(name__icontains=value) | Q(upstream_host__icontains=value))

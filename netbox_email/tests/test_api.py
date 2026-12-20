@@ -6,12 +6,17 @@ shared domain; unique constraints ((local_part, domain) / (source_local_part, do
 create rows distinct.
 """
 
+from __future__ import annotations
+
 import unittest
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from utilities.testing import APIViewTestCases
 
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
+
+if TYPE_CHECKING:
+    from django.db.models import Model
 
 
 class _CRUD(
@@ -34,7 +39,9 @@ class _CRUD(
 
 
 class MailDomainAPITest(_CRUD):
-    model = MailDomain
+    create_data: ClassVar[list[dict[str, Any]]]
+
+    model: type[Model] = MailDomain
     brief_fields: ClassVar[Any] = ["display", "domain_type", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"is_catchall": True, "catchall_address": "postmaster@example.net"}
 
@@ -60,7 +67,9 @@ class MailDomainAPITest(_CRUD):
 
 
 class MailboxAPITest(_CRUD):
-    model = Mailbox
+    create_data: ClassVar[list[dict[str, Any]]]
+
+    model: type[Model] = Mailbox
     brief_fields: ClassVar[Any] = ["display", "domain", "id", "local_part", "url"]
     bulk_update_data: ClassVar[Any] = {"is_active": False}
 
@@ -88,7 +97,9 @@ class MailboxAPITest(_CRUD):
 
 
 class MailAliasAPITest(_CRUD):
-    model = MailAlias
+    create_data: ClassVar[list[dict[str, Any]]]
+
+    model: type[Model] = MailAlias
     brief_fields: ClassVar[Any] = ["display", "domain", "id", "source_local_part", "url"]
     bulk_update_data: ClassVar[Any] = {"is_active": False}
 
@@ -110,7 +121,9 @@ class MailAliasAPITest(_CRUD):
 
 
 class MailRelayAPITest(_CRUD):
-    model = MailRelay
+    create_data: ClassVar[list[dict[str, Any]]]
+
+    model: type[Model] = MailRelay
     brief_fields: ClassVar[Any] = ["display", "id", "name", "upstream_host", "url"]
     bulk_update_data: ClassVar[Any] = {"use_tls": False}
 

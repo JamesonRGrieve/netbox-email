@@ -1,10 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from __future__ import annotations
 
+from collections.abc import Sequence
+from typing import TYPE_CHECKING
+
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 
 from .models import MailAlias, Mailbox, MailDomain, MailRelay
+
+if TYPE_CHECKING:
+    from django.db.models import Model
 
 # An empty list shows the table's dash, like a missing value.
 NO_ITEMS = (None, "", list[str]())
@@ -18,8 +24,8 @@ class MailDomainTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_email:maildomain_list")
 
     class Meta(NetBoxTable.Meta):
-        model = MailDomain
-        fields = (
+        model: type[Model] = MailDomain
+        fields: Sequence[str] = (
             "pk",
             "id",
             "name",
@@ -32,7 +38,7 @@ class MailDomainTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "domain_type", "service_instance", "is_catchall")
+        default_columns: Sequence[str] = ("name", "domain_type", "service_instance", "is_catchall")
 
 
 class MailboxTable(NetBoxTable):
@@ -43,8 +49,8 @@ class MailboxTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_email:mailbox_list")
 
     class Meta(NetBoxTable.Meta):
-        model = Mailbox
-        fields = (
+        model: type[Model] = Mailbox
+        fields: Sequence[str] = (
             "pk",
             "id",
             "local_part",
@@ -58,7 +64,7 @@ class MailboxTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("local_part", "domain", "mailbox_type", "display_name", "is_active")
+        default_columns: Sequence[str] = ("local_part", "domain", "mailbox_type", "display_name", "is_active")
 
 
 class MailAliasTable(NetBoxTable):
@@ -69,8 +75,8 @@ class MailAliasTable(NetBoxTable):
     destinations: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
-        model = MailAlias
-        fields = (
+        model: type[Model] = MailAlias
+        fields: Sequence[str] = (
             "pk",
             "id",
             "source_local_part",
@@ -81,7 +87,7 @@ class MailAliasTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("source_local_part", "domain", "destinations", "is_active")
+        default_columns: Sequence[str] = ("source_local_part", "domain", "destinations", "is_active")
 
 
 class MailRelayTable(NetBoxTable):
@@ -92,8 +98,8 @@ class MailRelayTable(NetBoxTable):
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_email:mailrelay_list")
 
     class Meta(NetBoxTable.Meta):
-        model = MailRelay
-        fields = (
+        model: type[Model] = MailRelay
+        fields: Sequence[str] = (
             "pk",
             "id",
             "name",
@@ -106,4 +112,4 @@ class MailRelayTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "upstream_host", "upstream_port", "auth_type", "use_tls")
+        default_columns: Sequence[str] = ("name", "upstream_host", "upstream_port", "auth_type", "use_tls")
