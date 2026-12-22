@@ -28,7 +28,9 @@ references, it does not re-model deployment metadata (the `netbox-ai` pattern).
 ## Model
 
 - **MailDomain** — `name` (unique), `domain_type` (local / relay / alias), optional
-  `service_instance` link, `is_catchall`, `dkim_selector`, `dkim_key_ref` (**OpenBao path**).
+  `service_instance` link, optional `tenant` (the customer the domain's mail is for, so mailboxes can be
+  counted per customer; a tenant with domains can't be deleted), `is_catchall`, `dkim_selector`,
+  `dkim_key_ref` (**OpenBao path**).
 - **Mailbox** (FK domain) — `local_part`, `mailbox_type` (individual / group / shared),
   `display_name`, `quota_mb`, `credential_ref` (**OpenBao path**), `is_active`. Unique per
   `(local_part, domain)`; the address is `local_part@domain`.

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 import django_filters
 from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
+from tenancy.models import Tenant
 
 from .choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 from .models import MailAlias, Mailbox, MailDomain, MailRelay
@@ -32,6 +33,12 @@ class _DomainFilterMixin(NetBoxModelFilterSet):
 class MailDomainFilterSet(NetBoxModelFilterSet):
     domain_type: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
         choices=MailDomainTypeChoices
+    )
+    tenant_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
+        field_name="tenant", queryset=Tenant.objects.all(), label="Tenant (ID)"
+    )
+    tenant: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
+        field_name="tenant__slug", to_field_name="slug", queryset=Tenant.objects.all(), label="Tenant (slug)"
     )
 
     class Meta:

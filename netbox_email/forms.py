@@ -3,7 +3,9 @@ from __future__ import annotations
 
 from django import forms
 from django.contrib.postgres.forms import SimpleArrayField
+from django.utils.translation import gettext_lazy as _
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
+from tenancy.models import Tenant
 from utilities.forms.fields import DynamicModelChoiceField, DynamicModelMultipleChoiceField, TagFilterField
 from utilities.forms.rendering import FieldSet
 
@@ -12,8 +14,11 @@ from .models import MailAlias, Mailbox, MailDomain, MailRelay
 
 
 class MailDomainForm(NetBoxModelForm):
+    tenant: DynamicModelChoiceField = DynamicModelChoiceField(
+        queryset=Tenant.objects.all(), required=False, label=_("Tenant")
+    )
     fieldsets: tuple[FieldSet, ...] = (
-        FieldSet("name", "domain_type", "service_instance", "is_catchall", "catchall_address", name="Domain"),
+        FieldSet("name", "domain_type", "service_instance", "tenant", "is_catchall", "catchall_address", name="Domain"),
         FieldSet("dkim_selector", "dkim_key_ref", name="DKIM"),
     )
 
@@ -23,6 +28,7 @@ class MailDomainForm(NetBoxModelForm):
             "name",
             "domain_type",
             "service_instance",
+            "tenant",
             "is_catchall",
             "catchall_address",
             "dkim_selector",
@@ -116,6 +122,9 @@ class MailDomainFilterForm(NetBoxModelFilterSetForm):
     model = MailDomain
     domain_type: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=MailDomainTypeChoices, required=False)
     is_catchall: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tenant_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Tenant.objects.all(), required=False, label=_("Tenant")
+    )
     tag: TagFilterField = TagFilterField(MailDomain)
 
 

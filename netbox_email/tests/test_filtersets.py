@@ -6,6 +6,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from django.test import TestCase
+from tenancy.models import Tenant
 
 from netbox_email.choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 from netbox_email.filtersets import (
@@ -27,8 +28,17 @@ class MailDomainFilterSetTest(TestCase):
 
     @classmethod
     def setUpTestData(cls) -> None:
-        cls.d1 = MailDomain.objects.create(name="local.example", domain_type=MailDomainTypeChoices.LOCAL)
+        customer = Tenant.objects.create(name="Customer A", slug="customer-a")
+        cls.d1 = MailDomain.objects.create(
+            name="local.example", domain_type=MailDomainTypeChoices.LOCAL, tenant=customer
+        )
         cls.d2 = MailDomain.objects.create(name="relay.example", domain_type=MailDomainTypeChoices.RELAY)
+
+    def test_tenant(self) -> None:
+        tenant = self.d1.tenant
+        assert tenant is not None
+        self.assertEqual(list(MailDomainFilterSet({"tenant_id": [tenant.pk]}, self.queryset).qs), [self.d1])
+        self.assertEqual(list(MailDomainFilterSet({"tenant": ["customer-a"]}, self.queryset).qs), [self.d1])
 
     def test_domain_type(self) -> None:
         self.assertEqual(MailDomainFilterSet({"domain_type": ["relay"]}, self.queryset).qs.count(), 1)

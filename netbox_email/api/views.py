@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class MailDomainViewSet(NetBoxModelViewSet):
-    queryset: QuerySet[MailDomain] = MailDomain.objects.prefetch_related("service_instance", "tags")
+    queryset: QuerySet[MailDomain] = MailDomain.objects.prefetch_related("service_instance", "tenant", "tags")
     serializer_class: type[BaseSerializer] | None = MailDomainSerializer
     filterset_class = filtersets.MailDomainFilterSet
 

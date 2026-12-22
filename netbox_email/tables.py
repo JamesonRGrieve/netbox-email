@@ -20,6 +20,7 @@ class MailDomainTable(NetBoxTable):
     name: tables.Column = tables.Column(linkify=True)
     domain_type: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
     service_instance: tables.Column = tables.Column(linkify=True)
+    tenant: tables.Column = tables.Column(linkify=True)
     is_catchall: columns.BooleanColumn = columns.BooleanColumn()
     tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_email:maildomain_list")
 
@@ -31,6 +32,7 @@ class MailDomainTable(NetBoxTable):
             "name",
             "domain_type",
             "service_instance",
+            "tenant",
             "is_catchall",
             "catchall_address",
             "dkim_selector",
@@ -38,7 +40,7 @@ class MailDomainTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("name", "domain_type", "service_instance", "is_catchall")
+        default_columns: Sequence[str] = ("name", "domain_type", "service_instance", "tenant", "is_catchall")
 
 
 class MailboxTable(NetBoxTable):

@@ -20,12 +20,14 @@ from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 from netbox.models import NetBoxModel
 
 from .choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 
 if TYPE_CHECKING:
     from netbox_services.models import ServiceInstance
+    from tenancy.models import Tenant
 
 DEFAULT_SUBMISSION_PORT = 587
 
@@ -51,6 +53,16 @@ class MailDomain(NetBoxModel):
         help_text="The netbox-services mail server (Stalwart, etc.) serving this domain.",
     )
     service_instance_id: int | None
+    tenant: models.ForeignKey[Tenant | None] = models.ForeignKey(
+        "tenancy.Tenant",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="mail_domains",
+        verbose_name=_("tenant"),
+        help_text=_("The customer this domain's mail is for, so its mailboxes can be counted per customer."),
+    )
+    tenant_id: int | None
     is_catchall: models.BooleanField[bool] = models.BooleanField(
         default=False, help_text="Route unmatched local parts to a catch-all mailbox."
     )

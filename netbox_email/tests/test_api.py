@@ -11,6 +11,7 @@ from __future__ import annotations
 import unittest
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from tenancy.models import Tenant
 from utilities.testing import APIViewTestCases
 
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
@@ -54,8 +55,9 @@ class MailDomainAPITest(_CRUD):
                 MailDomain(name="exist-c.example", domain_type="alias"),
             ]
         )
+        customer = Tenant.objects.create(name="Customer C", slug="customer-c")
         cls.create_data = [
-            {"name": "srv-a.example", "domain_type": "local"},
+            {"name": "srv-a.example", "domain_type": "local", "tenant": customer.pk},
             {
                 "name": "srv-b.example",
                 "domain_type": "relay",

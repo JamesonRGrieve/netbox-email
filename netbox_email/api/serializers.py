@@ -6,6 +6,7 @@ from typing import Any
 from netbox.api.serializers import NetBoxModelSerializer
 from netbox_services.api.serializers import ServiceInstanceSerializer
 from rest_framework import serializers
+from tenancy.api.serializers import TenantSerializer
 
 from ..models import MailAlias, Mailbox, MailDomain, MailRelay
 
@@ -15,6 +16,7 @@ class MailDomainSerializer(NetBoxModelSerializer):
     service_instance: ServiceInstanceSerializer = ServiceInstanceSerializer(
         nested=True, required=False, allow_null=True
     )
+    tenant: TenantSerializer = TenantSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
         model = MailDomain
@@ -25,6 +27,7 @@ class MailDomainSerializer(NetBoxModelSerializer):
             "name",
             "domain_type",
             "service_instance",
+            "tenant",
             "is_catchall",
             "catchall_address",
             "dkim_selector",

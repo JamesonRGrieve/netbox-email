@@ -3,8 +3,10 @@
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import ProtectedError
 from django.db.utils import IntegrityError
 from django.test import TestCase
+from tenancy.models import Tenant
 
 from netbox_email.choices import MailboxTypeChoices, MailDomainTypeChoices, RelayAuthChoices
 from netbox_email.models import MailAlias, Mailbox, MailDomain, MailRelay
@@ -35,6 +37,19 @@ class MailDomainModelTest(TestCase):
         d.save()
         d.refresh_from_db()
         self.assertEqual(d.catchall_address, "jameson@catch.example")
+
+    def test_tenant_link_protects_the_customer(self) -> None:
+        customer = Tenant.objects.create(name="Customer B", slug="customer-b")
+        d = MailDomain.objects.create(name="tenant.example", tenant=customer)
+        self.assertEqual(list(MailDomain.objects.filter(tenant=customer)), [d])
+        with self.assertRaises(ProtectedError), transaction.atomic():
+            customer.delete()
+        d.tenant = None
+        d.full_clean()
+        d.save()
+        customer.delete()
+        d.refresh_from_db()
+        self.assertIsNone(d.tenant_id)
 
     def test_name_unique(self) -> None:
         make_domain("dup.example")

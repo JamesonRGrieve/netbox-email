@@ -73,7 +73,8 @@ holds the structure; OpenBao holds the secret.
 
 ### Model — domains + mailboxes + aliases + relays
 - **MailDomain**: `name`(unique)·`domain_type`·`is_catchall`·`catchall_address` (required by `clean()` when `is_catchall`; a full address)·`dkim_selector`·`dkim_key_ref`(OpenBao
-  path); optional `service_instance`("netbox_services.ServiceInstance", SET_NULL).
+  path); optional `service_instance`("netbox_services.ServiceInstance", SET_NULL); optional `tenant`
+  ("tenancy.Tenant", PROTECT, `related_name="mail_domains"`): the customer the domain's mail is for (batch 5, card 593).
 - **Mailbox** (FK domain): `local_part`·`mailbox_type`·`display_name`·`quota_mb`·`credential_ref`
   (OpenBao path)·`send_as_addresses` (ArrayField: owned send-as identities)·`shared_with` (ArrayField:
   addresses of the other mailboxes whose owners also open this one with its own credential; `clean()`
