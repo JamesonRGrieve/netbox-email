@@ -33,7 +33,7 @@ class NetBoxEmailConfig(PluginConfig):
     author = "Jameson"
     base_url = "email"
     min_version = "4.6.0"
-    max_version = "4.6.99"
+    max_version = "4.7.99"
     # MailDomain/MailRelay.service_instance FK netbox_services.ServiceInstance and the migration
     # depends on netbox_services.0001_initial, so the dependency is hard and fails fast at startup.
     required_plugins: tuple[str, ...] = ("netbox_services",)
