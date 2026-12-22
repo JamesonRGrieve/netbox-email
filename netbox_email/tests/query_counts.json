@@ -1,0 +1,6 @@
+{
+  "mailalias:api_list_objects": 13,
+  "mailbox:api_list_objects": 13,
+  "maildomain:api_list_objects": 12,
+  "mailrelay:api_list_objects": 12
+}
