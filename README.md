@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # netbox-email
 
-A NetBox 4.6 plugin: the **native source of truth for email infrastructure** — which mail domains a
+A NetBox 4.6 and 4.7 plugin: the **native source of truth for email infrastructure** — which mail domains a
 server is authoritative for (and their DKIM signing identity), the mailboxes under each domain, the
 aliases / forwarding maps that fan an address out to other destinations, and the forwarding relays /
 smarthosts outbound mail is routed through.
