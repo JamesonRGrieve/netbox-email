@@ -15,6 +15,7 @@ from netbox.views.generic import (
 )
 
 from . import models, views
+from .bulk import bulk_for_lists
 
 if TYPE_CHECKING:
     from django.db.models import Model
@@ -90,3 +91,4 @@ urlpatterns: list[URLPattern] = [
         views.MailRelayBulkDeleteView,
     ),
 ]
+urlpatterns += bulk_for_lists(urlpatterns)
